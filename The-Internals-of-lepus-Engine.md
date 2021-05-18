@@ -34,6 +34,21 @@ Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, an
 | Math API | cell |
 | Extend Interface | Which contains three interface method: `RegisterCFunction()`, `RegisterFunctionTable()`, `RegisterTableFunction()` |
 
+#### Extend Interface
+
+1. RegisterCFunction()
+```cpp
+    void RegisterCFunction(Context* context, const char* name, CFunction function) {
+        Value value;
+        value.native_function_ = reinterpret_cast<void*>(function);
+        value.type_ = Value_CFunction;
+        context->SetGlobalData(context->string_pool()->NewString(name), value);
+    }
+```
+`RegisterCFunction()`: Register a C function into global data of execution `context` with the `name`.
+
+2. 
+
 
 
 ## the code
