@@ -22,7 +22,19 @@ This class run the `lepus::VM`.
 ### ASTree, Parser, Scanner, Token
 The result of parsing `the code` is an object of class ASTree. There are many subclass of class ASTree.
 
-### 
+### Context
+
+### builtin
+Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, and `Extend Interface`.
+
+| Name | Description |
+| --- | --- |
+| Base API | cell |
+| String API | cell |
+| Math API | cell |
+| Extend Interface | Which contains three interface method: `RegisterCFunction()`, `RegisterFunctionTable()`, `RegisterTableFunction()` |
+
+
 
 ## the code
 
