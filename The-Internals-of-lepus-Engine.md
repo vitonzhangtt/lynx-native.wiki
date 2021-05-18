@@ -27,6 +27,8 @@ The result of parsing `the code` is an object of class ASTree. There are many su
 ### builtin
 Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, and `Extend Interface`.
 
+Builtins module contains the following files: builtin.h/cc,  base_api.h, math_api.h, string_api.h.
+
 | Name | Description |
 | --- | --- |
 | Base API | cell |
@@ -45,11 +47,46 @@ Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, an
         context->SetGlobalData(context->string_pool()->NewString(name), value);
     }
 ```
-`RegisterCFunction()`: Register a C function into global data of execution `context` with the `name`.
+`RegisterCFunction()`: Register a C function into global data of execution `context` with the `name`. This interface
+is like the `lua_register` in Lua C API:
+```c
+    // https://www.lua.org/manual/5.3/manual.html
+    void lua_register (lua_State *L, const char *name, lua_CFunction f);
+    // Sets the C function f as the new value of global name.
+``` 
 
-2. 
+2. RegisterFunctionTable()
+```cpp
+    void RegisterFunctionTable(Context* context, const char* name, void* table) {
+        Value value;
+        value.table_ = table;
+        value.type_ = Value_Table;
+        context->SetGlobalData(context->string_pool()->NewString(name), value);
+    }
+```
+`RegisterFunctionTable()`: Register a `function table` into global data of execution `context` with the `name`. 
+`function table` contains `functions` which is registered by `RegisterTableFunction()`. 
 
+3. RegisterTableFunction()
+```cpp
+    void RegisterTableFunction(Context* context, Dictonary* table, const char* name, CFunction function) {
+        Value value;
+        value.native_function_ = reinterpret_cast<void*>(function);
+        value.type_ = Value_CFunction;
+        table->SetValue(context->string_pool()->NewString(name), value);
+    }
+```
 
+#### Base API
+Base API contains a `console` table with two functions(`log`, `assert`).
+**TODO**: How to use this API in `the code`?
+
+#### String API
+String API contains a `String` table with a function(`indexOf`).
+
+#### Math API
+Math API contains a `Math` table with functions(`sin`, `abs`, `acos`, `atan`, `asin`, 
+`ceil`, `cos`, `exp`, `floor`, `log`, `max`, `min`, `pow`, `random`, `round`, `sqrt`, `tan`).
 
 ## the code
 
