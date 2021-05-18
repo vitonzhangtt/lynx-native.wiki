@@ -12,4 +12,11 @@ This class run the `lepus::VM`.
 | --- | --- |
 | class VM | Define the interfaces of Virtual Machine.  |
 | class Context/VMContext | Define the context of code execution. In fact, `the code` is executed in `VMContext::Execute` and `VMContext::Call`. |
+| class ASTree, Parser, Scanner | Parsing the `the code`. |
+| class SemanticAnalysis | Analysis the semantic of `the code`. |
+| class CodeGenerator | cell |
 
+### ASTree, Parser, Scanner
+
+
+Note: `the code` is the source code which is supported by this VM.
