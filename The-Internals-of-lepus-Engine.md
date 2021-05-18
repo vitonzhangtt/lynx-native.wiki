@@ -16,7 +16,13 @@ This class run the `lepus::VM`.
 | class SemanticAnalysis | Analysis the semantic of `the code`. |
 | class CodeGenerator | cell |
 
+
+**Note**: `the code` is the source code which is supported by this VM.
+
 ### ASTree, Parser, Scanner
+The result of parsing `the code` is an object of class ASTree. There are many subclass of class ASTree.
 
 
-Note: `the code` is the source code which is supported by this VM.
+
+
+
