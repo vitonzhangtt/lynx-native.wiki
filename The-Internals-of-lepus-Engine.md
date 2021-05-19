@@ -20,9 +20,13 @@ This class run the `lepus::VM`.
 **Note**: `the code` is the source code which is supported by this VM.
 
 ### ASTree, Parser, Scanner, Token
-The result of parsing `the code` is an object of class ASTree. There are many subclass of class ASTree.
+
+The `scanner` scan the `input string`(a.k.a `the code`) and generate `token` object.
+`The code` is parsed by the `parser`. The `parser` is dependent on the `scanner`.
+The result of parsing `the code` is an object of class `ASTree`. There are many subclass of class `ASTree`.
 
 ### Context
+
 
 ### builtin
 Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, and `Extend Interface`.
