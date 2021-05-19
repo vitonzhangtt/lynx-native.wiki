@@ -13,9 +13,7 @@ This class run the `lepus::VM`.
 | class VM | Define the interfaces of Virtual Machine.  |
 | class Context/VMContext | Define the context of code execution. In fact, `the code` is executed in `VMContext::Execute` and `VMContext::Call`. |
 | class ASTree, Parser, Scanner | Parsing the `the code`. |
-| class SemanticAnalysis | Analysis the semantic of `the code`. |
-| class CodeGenerator | cell |
-
+| class SemanticAnalysis | Analysis the semantic of `the code`. It is a subclass of `Visitor`. |
 
 **Note**: `the code` is the source code which is supported by this VM.
 
@@ -26,6 +24,16 @@ The `scanner` scan the `input string`(a.k.a `the code`) and generate `token` obj
 The result of parsing `the code` is an object of class `ASTree`. There are many subclass of class `ASTree`.
 In lepus, the `ASTree` is actually AST Node. The `Context` drive the parser to parse `the code`.
 
+### Code Generation
+This module contains the following files: code_generator.h/cc. After parsing and analyzing, this module
+is responsible for generating code which will be executed by VM.
+| Component | Description |
+| --- | --- |
+| class CodeGenerator | The code generator which is a subclass of `Visitor`. |
+| class Function | The type abstract a function which is generated from AST Tree. It corresponds to this keyword `function` in `the code`. |
+| class Instruction | The object of this type abstract an instruction that be executed by the VM. Each instruction has a `opcode`. Inaccurately, instruction is the byte code of VM. |
+| class Closure | The type is just a wrapper of `Function`. |
+
 ### Context and VM
 The `Context` module contains files: context.h, vm_context.h/cc. The `VM` module contains vm.h/cc.
 The class VM is just a proxy(or, facade) of the `Context`. `The code` execution is happened in the `Context`.
@@ -34,11 +42,11 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
 | --- | --- |
 | class Context | Define the interface for `Context`. |
 | class VMContext | The concrete implementation of context interface. |
-| class Heap | The type abstract the heap by which parameters are passed between callables in VM. |
-| class Frame | The type abstract a frame in the function calling stack. The instructions between `instruction_` and `end_` are executed. |
-| class Value | The type abstract a value. A value object maybe: |
-| class Instruction | The object of this type abstract an instruction that be executed by the VM. Each instruction has a `opcode`. |
+| class Heap | The type abstract the `register` by which parameters are passed between callables in VM. |
+| class Frame | The type abstract a frame in the function calling stack. The instructions are between `instruction_` and `end_` are executed. |
+| class Value | The type abstract a value. A value object maybe: Value_Nil, Value_Number, Value_Boolean, Value_String, Value_Table, Value_Closure, Value_CFunction. See `value.h`. |
 
+#### The Entry of VMContext
 ```cpp
     // Execute the code in `source`.
     void VMContext::Execute(const std::string& source) {
@@ -55,13 +63,14 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
             root.Reset(parser.Parse());
             // Do semantic analysis.
             root->Accept(&semantic_analysis, nullptr);
-            // 
+            // Do code generation.
             root->Accept(&code_generator, &top_level_variables_);
         }catch(const lepus::Exception& exception) {
             std::cout<<exception.message()<<std::endl;
         }
-        // 
+        // Call the entry function.
         CallFunction(heap().top_ - 1, 0, nullptr);
+        // Execute the source code.
         Run();
     }
 ```
@@ -87,6 +96,10 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
         return ret;
     }
 ```
+
+#### Runtime 
+
+
 
 ### builtin
 Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, and `Extend Interface`.
@@ -153,6 +166,29 @@ Math API contains a `Math` table with functions(`sin`, `abs`, `acos`, `atan`, `a
 `ceil`, `cos`, `exp`, `floor`, `log`, `max`, `min`, `pow`, `random`, `round`, `sqrt`, `tan`).
 
 ## the code
+`The code` is the source code that is parsed and executed by the `lepus` virtual machine. 
 
+### Keywords
+Keywords in `The code` are in `utils.h` file:
+```cpp
+    const static std::map<std::string, int> kKeyWords = {
+        {"break", Token_Break},
+        {"do", Token_Do},
+        {"if", Token_If},
+        {"else", Token_Else},
+        {"elseif", Token_Elseif},
+        {"false", Token_False},
+        {"true", Token_True},
+        {"function", Token_Function},
+        {"for", Token_For},
+        {"var", Token_Var},
+        {"null", Token_Nil},
+        {"while", Token_While},
+        {"switch", Token_Switch},
+        {"case", Token_Case},
+        {"default", Token_Defalut},
+        {"return", Token_Return}
+    };
+```
 
 
