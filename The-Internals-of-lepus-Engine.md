@@ -24,8 +24,20 @@ This class run the `lepus::VM`.
 The `scanner` scan the `input string`(a.k.a `the code`) and generate `token` object.
 `The code` is parsed by the `parser`. The `parser` is dependent on the `scanner`.
 The result of parsing `the code` is an object of class `ASTree`. There are many subclass of class `ASTree`.
+In lepus, the `ASTree` is actually AST Node. The `Context` drive the parser to parse `the code`.
 
-### Context
+### Context and VM
+The `Context` module contains files: context.h, vm_context.h/cc. The `VM` module contains vm.h/cc.
+The class VM is just a proxy(or, facade) of the `Context`. `The code` execution is happened in the `Context`.
+
+| Component | Description |
+| --- | --- |
+| class Context | Define the interface for `Context`. |
+| class VMContext | The concrete implementation of context interface. |
+| class Heap | cell |
+| class Frame | The type abstract a frame in the function calling stack. The instructions between `instruction_` and `end_` are executed. |
+| class Value | The type abstract a value. A value object maybe: |
+| class Instruction | The object of this type abstract an instruction that be executed by the VM. Each instruction has a `opcode`. |
 
 
 ### builtin
