@@ -34,11 +34,59 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
 | --- | --- |
 | class Context | Define the interface for `Context`. |
 | class VMContext | The concrete implementation of context interface. |
-| class Heap | cell |
+| class Heap | The type abstract the heap by which parameters are passed between callables in VM. |
 | class Frame | The type abstract a frame in the function calling stack. The instructions between `instruction_` and `end_` are executed. |
 | class Value | The type abstract a value. A value object maybe: |
 | class Instruction | The object of this type abstract an instruction that be executed by the VM. Each instruction has a `opcode`. |
 
+```cpp
+    // Execute the code in `source`.
+    void VMContext::Execute(const std::string& source) {
+        try {
+            parser::InputStream input;
+            input.Write(source);
+            Scanner scanner(&input, &string_pool_);
+            Parser parser(&scanner);
+            SemanticAnalysis semantic_analysis;
+            CodeGenerator code_generator(this);
+            // `root` as the root of AST Tree.
+            base::ScopedPtr<ASTree> root;
+            // Parse the source code and generate AST Tree.
+            root.Reset(parser.Parse());
+            // Do semantic analysis.
+            root->Accept(&semantic_analysis, nullptr);
+            // 
+            root->Accept(&code_generator, &top_level_variables_);
+        }catch(const lepus::Exception& exception) {
+            std::cout<<exception.message()<<std::endl;
+        }
+        // 
+        CallFunction(heap().top_ - 1, 0, nullptr);
+        Run();
+    }
+```
+
+```cpp
+    // Call callable (function or closure) with the `name` and parameters(`args`) to callable.
+    Value VMContext::Call(const std::string& name, const std::vector<Value>& args) {
+        Value ret;
+        base::ScopedRefPtr<String> scoped_str(string_pool()->NewString(name));
+        auto reg_info = top_level_variables_.find(scoped_str.Get());
+        if(reg_info == top_level_variables_.end())
+            return Value();
+        long reg = reg_info->second;
+        Value* function = heap_.top_;
+        // TODO: what does the following line mean?
+        *(heap_.top_++) = *(heap_.base() + reg + 1);
+        // Insert parameters into the heap.
+        for(std::size_t i = 0; i < args.size(); ++i) {
+            *(heap_.top_++) = args[i];
+        }
+        CallFunction(function, args.size(), &ret);
+        Run();
+        return ret;
+    }
+```
 
 ### builtin
 Builtins in `the code` which consist of `Base API`, `String API`, `Math API`, and `Extend Interface`.
