@@ -61,7 +61,7 @@ The class `RenderTreeHost` is as the host of RenderObject objects tree. It is de
 maybe in non-stable status <sup>[1]</sup>. 
  
 
-The class `RenderTreeHost` is the entry of this module and used by the Runtime module, as the following:
+The class `RenderTreeHost` is the **entry** of this module and used by the **Runtime module**, as the following:
 ```cpp
 class Runtime : public base::RefCountPtr<Runtime>{
 // ... 
@@ -75,8 +75,53 @@ class Runtime : public base::RefCountPtr<Runtime>{
 | --- | --- |
 | class RenderTreeHostImpl, RenderTreeHostImplIOS | Rendering the render object and calling specific platform implementation. |
 | class RenderCommand | The type abstract the render command. |
+| class RenderObject | The type abstract a renderable object, it also can be as the event target. It's dependent on class `RenderObjectImpl` and class `RenderTreeHost`. `RenderObject` sends variable commands to `RenderTreeHost` and creates variable commands using `RenderObjectImpl`. |
+| class RenderObjectImpl | Define the interfaces that is be implemented by specific platform, e.g. class ` RenderTreeHostImplIOS`. This type has a weak reference to `RenderObject` object. |
+| class RenderObjectImplIOS | The implantation of `RenderObjectImpl` for iOS platform. |
 
+#### Render Commands
+The render commands contains the following:
+```
+RenderCommand
+   |-- RendererOperatorCommand
+   |-- RendererPosUpdateCommand 
+   |-- RendererSizeUpdateCommand
+   |-- RendererStyleUpdateCommand
+   |-- RendererAttrUpdateCommand
+   |-- RendererEventUpdateCommand
+   |-- RendererDataUpdateCommand
+   |-- RendererAnimateCommand
+   |-- RendererCancelAnimationCommand
+```
 
-#### Render Command
+The class `RenderCommandCollector` is as the collector of render commands, also it's as a queue of render commands.
+In the `main` branch, this class is unused as the following code snippet:
+```cpp
+// render_tree_host.cc
+void RenderTreeHost::UpdateRenderObject(RenderCommand* command) {
+  // exec command immediately
+  thread_manager_->RunOnUIThread(command);
 
+  // collect command and wait vsync signal to exec
+  // collector_.Collect(command);
+}
+```
+
+#### Render State Machine
+
+The render state contains the following:
+
+```cpp
+// render_tree_host_impl.h
+    enum RenderState {
+        RENDER_STATE_NONE,
+        RENDER_STATE_BEGIN_FRAME,
+        RENDER_STATE_BEGIN_FRAME_COMPLETE,
+        RENDER_STATE_COMMIT,
+        RENDER_STATE_COMMIT_COMPLETE,
+        RENDER_STATE_COMPLETE,
+    };
+```
+ 
+#### Render object factory
 
