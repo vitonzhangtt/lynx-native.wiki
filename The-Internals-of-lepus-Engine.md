@@ -118,12 +118,15 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
 #### Runtime 
 VM runtime contains frame and heap. 
 
+**TODO**: diagram for heap.
+
 ```cpp
     class Heap {
     public:
         Heap():heap_(kBaseHeapSize) {
             top_ = &heap_[0];
         }
+        // The `top` of heap. `top` is first unused slot in the heap. The heap grows from zero. 
         Value* top_;
         Value* base() {
             return &heap_[0];
@@ -131,18 +134,18 @@ VM runtime contains frame and heap.
     private:
         static const int kBaseHeapSize = 1000;
         std::vector<Value> heap_;
-        
     };
     
     struct Frame {
+        // The base address of registers which are used to save the parameters of the function. 
         Value* register_;
-        
+        // The address of function which is called. 
         Value* function_;
-        
+        // The address of return value. 
         Value* return_;
-        
+        // The start of instructions list. 
         const Instruction* instruction_;
-        
+        // The end of instructions list. 
         const Instruction* end_;
         
         Frame() : register_(nullptr), function_(nullptr), return_(nullptr), instruction_(nullptr){}
