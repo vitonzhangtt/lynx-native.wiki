@@ -71,4 +71,12 @@ class Runtime : public base::RefCountPtr<Runtime>{
 };
 ```
 
+| Component | Description |
+| --- | --- |
+| class RenderTreeHostImpl, RenderTreeHostImplIOS | Rendering the render object and calling specific platform implementation. |
+| class RenderCommand | The type abstract the render command. |
+
+
+#### Render Command
+
 
