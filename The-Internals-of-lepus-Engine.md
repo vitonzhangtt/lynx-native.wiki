@@ -17,6 +17,7 @@
     + [Keywords](#keywords)
 
 # VM: lepus
+The source code for `lepus` is at `${PROJECT_ROOT}/Core/lepus`.
 
 ## The caller of VM
 ### LxCrdCommandExecutor
