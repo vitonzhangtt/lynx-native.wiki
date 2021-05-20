@@ -116,7 +116,7 @@ The class VM is just a proxy(or, facade) of the `Context`. `The code` execution 
 ```
 
 #### Runtime 
-VM runtime contains frame and heap. 
+VM runtime contains `frame` and `heap`. Each object of class VMContext has a heap.
 
 **TODO**: diagram for heap.
 
