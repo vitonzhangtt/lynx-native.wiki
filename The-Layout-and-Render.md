@@ -29,6 +29,7 @@ Node
 ### RenderObject
 
 The inherit relationship of class `RenderObject`:
+
 ```
 LayoutObject       EventTarget
 |                      |
@@ -52,3 +53,22 @@ LayoutObject       EventTarget
            |-- ExtendedView
                     |-- CanvasView   
 ```
+In file `render_object_type.h`, there are the type of render objects.
+
+### RenderTreeHost
+
+The class `RenderTreeHost` is as the host of RenderObject objects tree. It is dependent on `jscore::JSContext`, `jscore::ThreadManager`, `RenderObject`, `RenderCommandCollector`, `RenderTreeHostImpl`. This source of this class
+maybe in non-stable status <sup>[1]</sup>. 
+ 
+
+The class `RenderTreeHost` is the entry of this module and used by the Runtime module, as the following:
+```cpp
+class Runtime : public base::RefCountPtr<Runtime>{
+// ... 
+ protected:
+    base::ScopedPtr<ThreadManager> thread_manager_;
+    base::ScopedRefPtr<lynx::RenderTreeHost> render_tree_host_;
+};
+```
+
+
