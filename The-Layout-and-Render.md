@@ -124,6 +124,9 @@ The render state contains the following:
 ```
  
 #### Render object factory
+class `RenderFactory` is the factory which create RenderObject from `tag`. The tags are listed in `render_factory.h` file.
+
+
 
 
 ### Event Target
