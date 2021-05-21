@@ -125,3 +125,9 @@ The render state contains the following:
  
 #### Render object factory
 
+
+### Event Target
+The class `EventTarget` is as the target of event. It wrap a `jscore::LynxObject` instance which is real target of event. The event is a string, each event could have multiple listener. The listener is an object of class `EventListener`. Event target and listener are dependent on `jscore` module.
+
+
+
