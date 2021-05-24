@@ -18,3 +18,13 @@ The class `RenderParser` is the interface of this module. `RenderParser` is used
         render_tree_host()->host_impl()->SetParseFinished();
     }
 ```
+
+## Tag Type
+The tags that are supported in this module is defined in file `lynx_names.h`.
+
+## Components
+| Component | Description |
+| --- | --- |
+| class `RenderStyle`, struct `Style` | `Style` abstracts the style which has a key and value. The `RenderStyle` as the container and generator of `Style` instance. |
+| class `StyleParser` | Parsing style and apple the style for `lynx::RenderObject` instance. |
+| class `RenderToken` | Represent a tag, e.g.: <area/>. See #tag-type |
