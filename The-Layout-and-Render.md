@@ -26,6 +26,9 @@ Node
 
 ### Layout 
 
+The class `CSSStaticLayout` is the layout engine which is used in class `LayoutObject` and subclass of `LayoutObject`.
+
+
 ## Render
 
 ### RenderObject
