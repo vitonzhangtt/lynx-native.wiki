@@ -33,7 +33,7 @@ The tags that are supported in this module is defined in file `lynx_names.h`.
 | --- | --- |
 | class `RenderStyle`, struct `Style` | `Style` abstracts the style which has a key and value. The `RenderStyle` as the container and generator of `Style` instance. |
 | class `StyleParser` | Parsing style and apple the style for `lynx::RenderObject` instance. |
-| class `RenderToken` | Represent a tag, e.g.: <area/>. See [Tag Type](#tag-type) |
+| class `RenderToken` | Represent a tag, e.g.: `<area/>`. See [Tag Type](#tag-type) |
 | class `RenderTokenizer` | Scan the string and parse the string into RenderToken object. |
 | class `TreeBuilder` | Using the `RenderToken` instance to build the DOM Tree. |
 | class `InputStream` | Abstract a Stream from string, as the input of `RenderTokenizer`. |
